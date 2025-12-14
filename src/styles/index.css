@@ -1,0 +1,498 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   框选即整理 - Apple 风格设计系统
+   配色：蓝白 | 风格：简约苹果
+   ============================================ */
+
+:root {
+  /* Apple 蓝色系 */
+  --apple-blue: #007AFF;
+  --apple-blue-hover: #0066CC;
+  --apple-purple: #5856D6;
+  --apple-indigo: #5E5CE6;
+  
+  /* Apple 功能色 */
+  --apple-green: #34C759;
+  --apple-red: #FF3B30;
+  --apple-orange: #FF9500;
+  --apple-yellow: #FFCC00;
+  
+  /* Apple 灰度 */
+  --apple-gray-1: #8E8E93;
+  --apple-gray-2: #AEAEB2;
+  --apple-gray-3: #C7C7CC;
+  --apple-gray-4: #D1D1D6;
+  --apple-gray-5: #E5E5EA;
+  --apple-gray-6: #F2F2F7;
+  
+  /* 文字颜色 */
+  --text-primary: #1D1D1F;
+  --text-secondary: #86868B;
+  --text-tertiary: #AEAEB2;
+  
+  /* 背景 */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F7;
+  --bg-tertiary: #FBFBFD;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* 滚动条 - 简约风格 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--apple-gray-4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--apple-gray-3);
+}
+
+/* 窗口拖拽 */
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+/* ============================================
+   Apple 风格卡片
+   ============================================ */
+.apple-card {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.apple-card-hover {
+  transition: all 0.3s ease;
+}
+
+.apple-card-hover:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   Apple 风格按钮
+   ============================================ */
+.apple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.apple-btn-primary {
+  background: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-purple) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.25);
+}
+
+.apple-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.35);
+}
+
+.apple-btn-secondary {
+  background: var(--apple-gray-6);
+  color: var(--text-primary);
+}
+
+.apple-btn-secondary:hover {
+  background: var(--apple-gray-5);
+}
+
+/* ============================================
+   悬浮按钮
+   ============================================ */
+.float-btn-apple {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-purple) 100%);
+  box-shadow: 0 6px 24px rgba(0, 122, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.float-btn-apple:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(0, 122, 255, 0.45);
+}
+
+.float-btn-apple:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   输入框 - Apple 风格
+   ============================================ */
+.apple-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-primary);
+  border: 1px solid var(--apple-gray-5);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.apple-input:focus {
+  outline: none;
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+.apple-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ============================================
+   标签 - Apple 风格
+   ============================================ */
+.apple-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.apple-tag-blue {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--apple-blue);
+}
+
+.apple-tag-green {
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--apple-green);
+}
+
+.apple-tag-red {
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--apple-red);
+}
+
+.apple-tag-orange {
+  background: rgba(255, 149, 0, 0.1);
+  color: var(--apple-orange);
+}
+
+/* ============================================
+   导航菜单 - Apple 风格
+   ============================================ */
+.apple-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.apple-nav-item:hover {
+  background: var(--apple-gray-6);
+  color: var(--text-primary);
+}
+
+.apple-nav-item.active {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--apple-blue);
+}
+
+.apple-nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================================
+   统计卡片
+   ============================================ */
+.stat-card-apple {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.stat-card-apple:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ============================================
+   表格 - Apple 风格
+   ============================================ */
+.apple-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.apple-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--apple-gray-5);
+  background: var(--bg-tertiary);
+}
+
+.apple-table td {
+  padding: 18px 20px;
+  font-size: 14px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--apple-gray-6);
+}
+
+.apple-table tr:hover td {
+  background: var(--bg-tertiary);
+}
+
+/* ============================================
+   开关 - Apple 风格
+   ============================================ */
+.apple-switch {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  background: var(--apple-gray-4);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.apple-switch.active {
+  background: var(--apple-green);
+}
+
+.apple-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.apple-switch.active::after {
+  transform: translateX(20px);
+}
+
+/* ============================================
+   弹窗 - Apple 风格
+   ============================================ */
+.apple-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.apple-modal {
+  background: var(--bg-primary);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.apple-modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--apple-gray-5);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.apple-modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.apple-modal-footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--apple-gray-5);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ============================================
+   加载动画 - Apple 风格
+   ============================================ */
+.apple-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--apple-gray-5);
+  border-top-color: var(--apple-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   动画
+   ============================================ */
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   优先级颜色
+   ============================================ */
+.priority-p1 {
+  color: var(--apple-red);
+  background: rgba(255, 59, 48, 0.1);
+}
+
+.priority-p2 {
+  color: var(--apple-orange);
+  background: rgba(255, 149, 0, 0.1);
+}
+
+.priority-p3 {
+  color: var(--apple-green);
+  background: rgba(52, 199, 89, 0.1);
+}
+
+/* ============================================
+   字段卡片
+   ============================================ */
+.field-card-apple {
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.field-card-apple:hover {
+  background: var(--bg-primary);
+  border-color: var(--apple-gray-5);
+}
+
+.field-card-apple:focus-within {
+  background: var(--bg-primary);
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+.field-label-apple {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
