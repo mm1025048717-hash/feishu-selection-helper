@@ -260,7 +260,13 @@ const TableSettings: React.FC = () => {
             )}
 
             {/* 字段预览 */}
-            {tableFields.length > 0 && (
+            {loadingFields ? (
+              <div className="mt-4">
+                <Divider />
+                <Spin size="small" />
+                <span className="ml-2 text-sm text-gray-500">加载字段中...</span>
+              </div>
+            ) : tableFields.length > 0 && (
               <div className="mt-4">
                 <Divider />
                 <p className="text-sm text-gray-500 mb-2">表格字段预览</p>
